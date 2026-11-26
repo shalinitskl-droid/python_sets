@@ -1,0 +1,90 @@
+#Python Set Methods using Animal Names
+
+animals1 = {"Lion", "Tiger", "Elephant", "Deer"}
+animals2 = {"Tiger", "Elephant", "Monkey", "Zebra"}
+
+# 1. add()
+animals1.add("Giraffe")
+print("After add():", animals1)
+After add(): {'Deer', 'Tiger', 'Giraffe', 'Lion', 'Elephant'}
+
+# 2. update()
+animals1.update(["Bear", "Fox"])
+print("After update():", animals1)
+After update(): {'Deer', 'Tiger', 'Giraffe', 'Lion', 'Elephant', 'Bear', 'Fox'}
+
+# 3. remove()
+animals1.remove("Fox")
+print("After remove():", animals1)
+After remove(): {'Deer', 'Tiger', 'Giraffe', 'Lion', 'Elephant', 'Bear'}
+
+# 4. discard()
+animals1.discard("Bear")
+print("After discard():", animals1)
+After discard(): {'Deer', 'Tiger', 'Giraffe', 'Lion', 'Elephant'}
+
+# 5. pop()
+temp = animals1.copy()
+removed = temp.pop()
+print("After pop():", temp)
+print("Removed animal:", removed)
+After pop(): {'Tiger', 'Giraffe', 'Lion', 'Elephant'}
+Removed animal: Deer
+
+# 6. clear()
+temp.clear()
+print("After clear():", temp)
+After clear(): set()
+
+# 7. copy()
+animals_copy = animals1.copy()
+print("After copy():", animals_copy)
+After copy(): {'Deer', 'Tiger', 'Giraffe', 'Lion', 'Elephant'}
+
+# 8. union()
+print("Union:", animals1.union(animals2))
+Union: {'Deer', 'Tiger', 'Giraffe', 'Monkey', 'Lion', 'Zebra', 'Elephant'}
+
+# 9. intersection()
+print("Intersection:", animals1.intersection(animals2))
+Intersection: {'Tiger', 'Elephant'}
+
+# 10. difference()
+print("Difference:", animals1.difference(animals2))
+Difference: {'Deer', 'Giraffe', 'Lion'}
+
+# 11. difference_update()
+temp = animals1.copy()
+temp.difference_update(animals2)
+print("After difference_update():", temp)
+After difference_update(): {'Deer', 'Giraffe', 'Lion'}
+
+# 12. symmetric_difference()
+print("Symmetric Difference:",
+      animals1.symmetric_difference(animals2))
+Symmetric Difference: {'Deer', 'Giraffe', 'Monkey', 'Zebra', 'Lion'}
+# 13. symmetric_difference_update()
+animals1.symmetric_difference_update(animals2)
+print("After symmetric_difference_update():", animals1)
+After symmetric_difference_update(): {'Deer', 'Giraffe', 'Monkey', 'Lion', 'Zebra'}
+
+# 14. intersection_update()
+temp = animals1.copy()
+temp.intersection_update(animals2)
+print("After intersection_update():", temp)
+After intersection_update(): {'Monkey', 'Zebra'}
+
+# 15. isdisjoint()
+animals3 = {"Shark", "Dolphin", "Whale"}
+print("Is Disjoint:", animals1.isdisjoint(animals3))
+Is Disjoint: True
+
+# 16. issubset()
+small_set = {"Lion", "Tiger"}
+print("Is Subset:", small_set.issubset(animals1))
+Is Subset: False
+
+# 17. issuperset()
+print("Is Superset:", animals1.issuperset(small_set))
+Is Superset: False
+ 
